@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>墙体工程量计算器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>墙体工程量计算器</h1>
+        </header>
+        
+        <main>
+            <div class="calculator-card">
+                <div class="input-section">
+                    <h2>基本参数输入</h2>
+                    
+                    <div class="input-group">
+                        <label for="length">墙体长度 (米)</label>
+                        <input type="number" id="length" placeholder="请输入长度" step="0.01" min="0">
+                        <span class="unit">m</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="height">墙体高度 (米)</label>
+                        <input type="number" id="height" placeholder="请输入高度" step="0.01" min="0">
+                        <span class="unit">m</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="width">墙体厚度 (米)</label>
+                        <input type="number" id="width" placeholder="请输入厚度" step="0.01" min="0">
+                        <span class="unit">m</span>
+                    </div>
+                    
+                    <div class="input-group door-section">
+                        <div class="door-header">
+                            <label>门洞管理</label>
+                            <button type="button" id="addDoorBtn" class="add-door-btn">+ 添加门洞</button>
+                        </div>
+                        <small class="hint">添加需要扣减的门洞，输入门洞的长度、宽度、高度，系统会自动计算门洞体积</small>
+                        
+                        <div id="doorsList" class="doors-list">
+                            <!-- 动态添加的门洞项目会出现在这里 -->
+                        </div>
+                        
+                        <div class="door-summary">
+                            <label>门洞总体积：</label>
+                            <span id="doorsTotalVolume" class="doors-total">0.000 m³</span>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group column-section">
+                        <div class="column-header">
+                            <label>柱子管理</label>
+                            <button type="button" id="addColumnBtn" class="add-column-btn">+ 添加柱子</button>
+                        </div>
+                        <small class="hint">添加需要扣减的柱子，系统会自动计算每个柱子的体积</small>
+                        
+                        <div id="columnsList" class="columns-list">
+                            <!-- 动态添加的柱子项目会出现在这里 -->
+                        </div>
+                        
+                        <div class="column-summary">
+                            <label>柱子总体积：</label>
+                            <span id="columnsTotalVolume" class="columns-total">0.000 m³</span>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="unitPrice">单价 (元/立方米)</label>
+                        <input type="number" id="unitPrice" placeholder="请输入单价" step="0.01" min="0">
+                        <span class="unit">元/m³</span>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="button" id="calculateBtn" class="calculate-btn">立即计算</button>
+                        <button type="button" id="clearBtn" class="clear-btn">清空重填</button>
+                    </div>
+                </div>
+                
+                <div class="result-section">
+                    <h2>计算结果</h2>
+                    
+                    <div class="result-item">
+                        <label>墙体总体积：</label>
+                        <span id="totalVolume" class="result-value">0 m³</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <label>门洞扣减体积：</label>
+                        <span id="doorDeduction" class="result-value">0 m³</span>
+                    </div>
+                    
+                    <div class="result-item doors-detail" id="doorsDetailResult">
+                        <label>门洞详情：</label>
+                        <div id="doorsBreakdown" class="doors-breakdown">
+                            <!-- 门洞详细信息会显示在这里 -->
+                        </div>
+                    </div>
+                    
+                    <div class="result-item">
+                        <label>柱子扣减体积：</label>
+                        <span id="columnDeduction" class="result-value">0 m³</span>
+                    </div>
+                    
+                    <div class="result-item columns-detail" id="columnsDetailResult">
+                        <label>柱子详情：</label>
+                        <div id="columnsBreakdown" class="columns-breakdown">
+                            <!-- 柱子详细信息会显示在这里 -->
+                        </div>
+                    </div>
+                    
+                    <div class="result-item final-result">
+                        <label>最终墙体体积：</label>
+                        <span id="finalVolume" class="result-value">0 m³</span>
+                    </div>
+                    
+                    <div class="result-item total-price">
+                        <label>总价格：</label>
+                        <span id="totalPrice" class="result-value">¥ 0.00</span>
+                    </div>
+                    
+                    <div class="calculation-formula">
+                        <h3>计算过程：</h3>
+                        <div id="formulaDisplay" class="formula">
+                            <p>墙体总体积 = 长 × 高 × 宽</p>
+                            <p>最终体积 = 总体积 - 柱子体积</p>
+                            <p>总价格 = 最终体积 × 单价</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2026 墙体工程量计算器 - 专业建筑计算工具</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
